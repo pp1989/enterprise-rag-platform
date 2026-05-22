@@ -1,0 +1,89 @@
+                    ┌────────────────────┐
+                    │     Frontend       │
+                    │ React / Next.js    │
+                    └─────────┬──────────┘
+                              │
+                              ▼
+                    ┌────────────────────┐
+                    │     API Gateway    │
+                    │ FastAPI            │
+                    └─────────┬──────────┘
+                              │
+         ┌────────────────────┼────────────────────┐
+         ▼                    ▼                    ▼
+ ┌──────────────┐    ┌────────────────┐   ┌────────────────┐
+ │ Auth Service │    │ Chat Service   │   │ Ingestion Svc  │
+ │ JWT/OAuth2   │    │ RAG Pipeline   │   │ PDF Pipeline   │
+ └──────┬───────┘    └────────┬───────┘   └────────┬───────┘
+        │                     │                    │
+        ▼                     ▼                    ▼
+ ┌──────────────┐    ┌────────────────┐   ┌────────────────┐
+ │ PostgreSQL   │    │ Pinecone       │   │ Object Storage │
+ │ Metadata     │    │ Vector DB      │   │ AWS S3         │
+ └──────────────┘    └────────────────┘   └────────────────┘
+
+                              │
+                              ▼
+                    ┌────────────────────┐
+                    │ LLM Provider Layer │
+                    │ OpenAI / Groq      │
+                    └────────────────────┘
+
+                              │
+                              ▼
+                    ┌────────────────────┐
+                    │ Redis Cache/Memory │
+                    └────────────────────┘
+
+
+2) PROJECT FOLDER STRUCTURE:
+enterprise-rag-platform/
+│
+├── venv/                     ← Virtual Environment (local only)
+│
+├── app/
+│   ├── api/
+│   │   └── v1/
+│   │       ├── auth.py
+│   │       ├── chat.py
+│   │       ├── ingest.py
+│   │       └── health.py
+│   │
+│   ├── core/
+│   │   ├── config.py
+│   │   ├── logging.py
+│   │   ├── security.py
+│   │   └── exceptions.py
+│   │
+│   ├── services/
+│   │   ├── embeddings/
+│   │   ├── retrieval/
+│   │   ├── llm/
+│   │   └── ingestion/
+│   │
+│   ├── repositories/
+│   │   ├── postgres/
+│   │   ├── vector_store/
+│   │   └── redis/
+│   │
+│   ├── middleware/
+│   ├── workers/
+│   ├── models/
+│   └── main.py
+│
+├── tests/
+├── docs/
+├── docker/
+├── infra/
+│
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+├── .env
+├── .gitignore
+├── README.md
+└── pyproject.toml (optional later) 
+
+3) create vertual env command: python -m venv venv
+4) activate env - /venv/Scripts/activate
+5)
