@@ -8,6 +8,8 @@ async def global_exception_handler(
     return JSONResponse(
         status_code=500,
         content={
-            "message": "Internal server error"
+            # "message": "Internal server error"
+            "message": str(exc)
+
         }
     )

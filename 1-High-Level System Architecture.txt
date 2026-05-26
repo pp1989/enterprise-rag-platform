@@ -87,3 +87,50 @@ enterprise-rag-platform/
 3) create vertual env command: python -m venv venv
 4) activate env - /venv/Scripts/activate
 5)
+
+6)| Branch      | Purpose                      |
+| ----------- | ---------------------------- |
+| `main`      | Production-ready stable code |
+| `staging`   | Pre-production testing       |
+| `develop`   | Integration branch           |
+| `feature/*` | Individual feature work      |
+
+
+
+7) run command: uvicorn app.main:app --reload
+8) install comand: pip install "libname"
+
+1. Recommended Git Branching Strategy
+main
+│
+staging
+│
+develop
+│
+├── feature/project-bootstrap
+├── feature/config-management
+├── feature/auth-service
+├── feature/pdf-ingestion
+├── feature/vector-store
+├── feature/retrieval-pipeline
+├── feature/chat-streaming
+├── feature/redis-memory
+├── feature/rate-limiter
+├── feature/observability
+├── feature/evaluation-pipeline
+├── feature/dockerization
+├── feature/aws-deployment
+└── feature/ci-cd
+
+
+
+Day 2 Final GitHub Should Show
+✔ JWT authentication
+✔ PostgreSQL integration
+✔ Tenant-aware architecture
+✔ RBAC basics
+✔ Protected APIs
+✔ Repository pattern
+✔ Password hashing
+✔ Dependency injection
+✔ Clean architecture

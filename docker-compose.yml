@@ -20,8 +20,8 @@ services:
     image: postgres:latest
     environment:
       POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: mydb
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: chatboatdb
     ports:
       - "5432:5432"
       
