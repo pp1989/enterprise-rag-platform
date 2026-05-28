@@ -1,6 +1,6 @@
 from jose import JWTError, jwt
 from datetime import datetime, timedelta
-from app.config import settings
+from app.core.config import settings
 
 SECURITY_KEY = settings.SECRET_KEY
 ALGORITHM = settings.ALGORITHM
@@ -11,7 +11,7 @@ class AuthService:
         if expires_delta:
             expire = datetime.now(datetime.timezone.utc) + expires_delta
         else:
-            expire = datetime.now(datetime.timezone.utc) + timedelta(minutes=15)
+            expire = datetime.now(datetime.timezone.utc) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
         to_encode.update({"exp": expire})
         encoded_jwt = jwt.encode(to_encode, SECURITY_KEY, algorithm=ALGORITHM)
         return encoded_jwt
