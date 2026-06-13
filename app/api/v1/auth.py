@@ -7,10 +7,11 @@ from app.core.security import create_access_token, hash_password, verify_passwor
 from app.repositories.user_repository import UserRepository
 from app.schemas.auth_schema import (LoginRequest, RegisterRequest, TokenResponse)
 from app.core.config import settings
+from datetime import timedelta
 
-router = APIRouter(prefix="/auth", tags=["auth"])
+authrouter = APIRouter(prefix="/auth", tags=["auth"])
 
-@router.post("/register")
+@authrouter.post("/register")
 def register(register_request: RegisterRequest, db: Session = Depends(get_db)):
     print("Registering user:===>", register_request, flush=True)
     existing_user = db.query(User).filter(User.email == register_request.email).first()
@@ -43,7 +44,7 @@ def register(register_request: RegisterRequest, db: Session = Depends(get_db)):
     # Placeholder for registration logic
     return {"message": "Registration successful"}
 
-@router.post("/login", response_model=TokenResponse)
+@authrouter.post("/login", response_model=TokenResponse)
 def login(login_request: LoginRequest, db: Session = Depends(get_db)):
     print("Logging in user:===>", login_request.email)
     user_repo = UserRepository(db)
@@ -57,8 +58,11 @@ def login(login_request: LoginRequest, db: Session = Depends(get_db)):
         raise HTTPException(status_code=401, detail="Invalid credentials")
     else:
         token = create_access_token({
-        "sub": str(user.id),
+        "id": str(user.id),
         "tenant_id": str(user.tenant_id),
-        "role": user.role
-    })
+        "role": user.role,
+        "name": str(user.name)
+        },
+        expires_delta = timedelta(minutes=59)
+        )
         return {"message": "Login successful", "access_token": token}

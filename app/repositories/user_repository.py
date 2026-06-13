@@ -39,5 +39,3 @@ class UserRepository:
     
     def list_users(self, skip: int = 0, limit: int = 100) -> list[User]:
         return self.db.query(User).offset(skip).limit(limit).all()
-    
-    
