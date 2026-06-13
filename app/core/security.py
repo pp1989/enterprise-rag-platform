@@ -1,9 +1,10 @@
 from fastapi.security import HTTPBearer
-from fastapi import HTTPException, status
+from fastapi import Depends, HTTPException, status
 from passlib.context import CryptContext
-from jose import jwt, JWTError
+from jose import jwt, JWTError, ExpiredSignatureError
 from app.core.config import settings
-
+from datetime import datetime, timedelta, timezone
+ 
 security = HTTPBearer()
 SECRET_KEY = settings.SECRET_KEY
 ALGORITHM = settings.ALGORITHM
@@ -21,10 +22,13 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 def get_password_hash(password: str) -> str:
     return hash_password(password)
 
-def create_access_token(data: dict) -> str:
+def create_access_token(data: dict, expires_delta: timedelta | None = None) -> str:
     # Placeholder for JWT token creation logic
-    jwt_token = jwt.encode(data, SECRET_KEY, ALGORITHM)
-    return jwt_token
+      to_encode = data.copy()
+      expire = datetime.now(timezone.utc) + (expires_delta or timedelta(minutes=59))
+      to_encode.update({ "exp": expire})
+      jwt_token = jwt.encode(to_encode, SECRET_KEY, ALGORITHM)
+      return jwt_token
 
 def decode_access_token(token: str) -> dict:
     try:
@@ -36,14 +40,46 @@ def decode_access_token(token: str) -> dict:
             detail="Invalid token",
             headers={"WWW-Authenticate": "Bearer"},
         )
+       
+
+def verify_token(token: str)->bool:
+    try:
+        payload = jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM]
+        )
+
+        return payload
+
+    except ExpiredSignatureError:
+        raise HTTPException(
+            status_code=401,
+            detail="Token expired"
+        )
+
+    except JWTError:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid token"
+        )
+    # try:
+    #     payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+    #     return payload
+    # except JWTError:
+    #         return None  
+    
+  
+         
+            
         
-    # def get_current_user(token: str = Depends(security)) -> dict:
-    #     try:
-    #         payload = jwt.decode(token.credentials, SECRET_KEY, algorithms=[ALGORITHM])
-    #         return payload
-    #     except JWTError:
-    #         raise HTTPException(
-    #             status_code=status.HTTP_401_UNAUTHORIZED,
-    #             detail="Invalid token",
-    #             headers={"WWW-Authenticate": "Bearer"},
-    #         )
+# def get_current_user(token: str = Depends(security)) -> dict:
+#         try:
+#             payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+#             return payload
+#         except JWTError:
+#             raise HTTPException(
+#                 status_code=status.HTTP_401_UNAUTHORIZED,
+#                 detail="Invalid token",
+#                 headers={"WWW-Authenticate": "Bearer"},
+#             )

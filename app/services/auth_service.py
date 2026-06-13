@@ -22,4 +22,4 @@ class AuthService:
             payload = jwt.decode(token, SECURITY_KEY, algorithms=[ALGORITHM])
             return payload
         except JWTError:
-            return None
+            return None    
